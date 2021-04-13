@@ -7,10 +7,19 @@
 *  Use the pfSense console on a Windows machine for the rest of the firewall configuration to change the hostname, domain, and the primary DNS to the respecting: fw1-group1, group1.local, 8.8.8.8
 *  On the pfSense console system wizard you also want to uncheck "Block Private Networks from Entering via WAN", and change the root password to what you want your password to be
 
+## Confirguring the Management Server (mgmt-group1)
+* 
+
 ## Setting up the Domain Controllers (dc1-group1 and dc2-group1)
-* On both machines, change admin password and use `sconfig` to set correct IP addresses and hostnames
+* On both machines, change the admin password and use `sconfig` to set correct IP addresses and hostnames
 * On dc2-group1, set the DNS server to dc1-group1's IP address
 * On dc1-group1, install ADDS Role with the following command: `Install-ADDSForest -DomainName group2.local`
 * Restart dc1-group1 and dc2-group1, then add dc1-group1 and dc2-group1 as a managed server on mgmt-group1
 
-## Setting up the Redundant Domain Controller Setup
+## Setting up Redundant Domain Controller
+* On Server Manager on mgmt-group1, install the Active Directory and Domain Services role on dc2-group1 and promote the server to a domain controller, and make sure to add the `group1.local` domain and use administrator login credentials, enter DSRM password, check the DNS and GC capabilities, and then restart dc2-group1
+* Set the primary DNS on dc1-group1 and dc2-group1 to 127.0.0.1 and the secondary DNS on dc1-group1 to be dc2-group1's IP and vice versa on dc2-group1
+
+## Setting up the Workstations (w1-group1 and w2-group1)
+* 
+ 
