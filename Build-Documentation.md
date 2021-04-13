@@ -7,8 +7,10 @@
 *  Use the pfSense console on a Windows machine for the rest of the firewall configuration to change the hostname, domain, and the primary DNS to the respecting: fw1-group1, group1.local, 8.8.8.8
 *  On the pfSense console system wizard you also want to uncheck "Block Private Networks from Entering via WAN", and change the root password to what you want your password to be
 
-## Confirguring the Management Server (mgmt-group1)
-* 
+## Configuring the Management Server (mgmt-group1)
+* Configure static IP and hostname
+* Add remote server, active directory, and DNS tools through the Add Features and Roles in Server Manager
+* Create new domain on AD, create admin and normal user domain user accounts, add 
 
 ## Setting up the Domain Controllers (dc1-group1 and dc2-group1)
 * On both machines, change the admin password and use `sconfig` to set correct IP addresses and hostnames
