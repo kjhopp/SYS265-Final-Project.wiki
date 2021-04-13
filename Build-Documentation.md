@@ -14,7 +14,7 @@
 ## Setting up the Domain Controllers (dc1-group1 and dc2-group1)
 * On both machines, change the admin password and use `sconfig` to set correct IP addresses and hostnames
 * On dc2-group1, set the DNS server to dc1-group1's IP address
-* On dc1-group1, install ADDS Role with the following command: `Install-ADDSForest -DomainName group2.local`
+* On dc1-group1, install ADDS Role with the following command: `Install-ADDSForest -DomainName group1.local`
 * Restart dc1-group1 and dc2-group1, then add dc1-group1 and dc2-group1 as a managed server on mgmt-group1
 
 ## Setting up Redundant Domain Controller
