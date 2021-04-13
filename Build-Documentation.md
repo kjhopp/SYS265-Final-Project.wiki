@@ -1,4 +1,4 @@
-## How to Setup Different Parts of the Environment:
+# How to Setup Different Parts of the Environment:
 * On every machine but the firewall, make sure the network adapter 1 is set to the group's LAN
 
 ## Setting up Firewall (fw1-group1)
@@ -7,3 +7,10 @@
 *  Use the pfSense console on a Windows machine for the rest of the firewall configuration to change the hostname, domain, and the primary DNS to the respecting: fw1-group1, group1.local, 8.8.8.8
 *  On the pfSense console system wizard you also want to uncheck "Block Private Networks from Entering via WAN", and change the root password to what you want your password to be
 
+## Setting up the Domain Controllers (dc1-group1 and dc2-group1)
+* On both machines, change admin password and use `sconfig` to set correct IP addresses and hostnames
+* On dc2-group1, set the DNS server to dc1-group1's IP address
+* On dc1-group1, install ADDS Role with the following command: `Install-ADDSForest -DomainName group2.local`
+* Restart dc1-group1 and dc2-group1, then add dc1-group1 and dc2-group1 as a managed server on mgmt-group1
+
+## Setting up the Redundant Domain Controller Setup
