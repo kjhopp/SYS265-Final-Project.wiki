@@ -10,7 +10,6 @@
 ## Configuring the Management Server (mgmt-group1)
 * Configure static IP and hostname
 * Add remote server, active directory, and DNS tools through the Add Features and Roles in Server Manager
-* Create new domain on AD, create admin and normal user domain user accounts, add 
 
 ## Setting up the Domain Controllers (dc1-group1 and dc2-group1)
 * On both machines, change the admin password and use `sconfig` to set correct IP addresses and hostnames
@@ -23,5 +22,5 @@
 * Set the primary DNS on dc1-group1 and dc2-group1 to 127.0.0.1 and the secondary DNS on dc1-group1 to be dc2-group1's IP and vice versa on dc2-group1
 
 ## Setting up the Workstations (w1-group1 and w2-group1)
-* 
+
  
