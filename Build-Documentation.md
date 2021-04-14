@@ -11,7 +11,7 @@
 * Configure static IP and hostname
 * Add remote server, active directory, and DNS tools through the Add Features and Roles in Server Manager
 
-## Setting up the Domain Controllers (dc1-group1 and dc2-group1)
+## Configuring the Domain Controllers (dc1-group1 and dc2-group1)
 * On both machines, change the admin password and use `sconfig` to set correct IP addresses and hostnames
 * On dc2-group1, set the DNS server to dc1-group1's IP address
 * On dc1-group1, install ADDS Role with the following command: `Install-ADDSForest -DomainName group1.local`
@@ -21,6 +21,7 @@
 * On Server Manager on mgmt-group1, install the Active Directory and Domain Services role on dc2-group1 and promote the server to a domain controller, and make sure to add the `group1.local` domain and use administrator login credentials, enter DSRM password, check the DNS and GC capabilities, and then restart dc2-group1
 * Set the primary DNS on dc1-group1 and dc2-group1 to 127.0.0.1 and the secondary DNS on dc1-group1 to be dc2-group1's IP and vice versa on dc2-group1
 
-## Setting up the Workstations (w1-group1 and w2-group1)
-
+## Configuring the Workstations (w1-group1 and w2-group1)
+* On both machines, under settings, go to ethernet configure a static IP, set the correct DNS
+* Change hostnames of the device and join domain in the about of the settings
  
