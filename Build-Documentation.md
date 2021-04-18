@@ -25,3 +25,4 @@ On every machine but the firewall, make sure the network adapter 1 is set to the
 * On both machines, under settings, go to ethernet configure a static IP, set the correct DNS
 * Change hostnames of the device and join domain in the about of the settings
  
+## Configuring util-group1
