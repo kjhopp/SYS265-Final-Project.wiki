@@ -26,3 +26,9 @@ On every machine but the firewall, make sure the network adapter 1 is set to the
 * Change hostnames of the device and join domain in the about of the settings
  
 ## Configuring util-group1
+* 
+
+## Ansible Configuration
+
+## Redundant Linux DHCP
+
