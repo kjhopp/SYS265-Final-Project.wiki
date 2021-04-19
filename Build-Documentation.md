@@ -29,6 +29,8 @@ On every machine but the firewall, make sure the network adapter 1 is set to the
 * 
 
 ## Ansible Configuration
+* 
 
 ## Redundant Linux DHCP
+* 
 
