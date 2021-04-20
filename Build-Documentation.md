@@ -32,5 +32,96 @@ On every machine but the firewall, make sure the network adapter 1 is set to the
 * 
 
 ## Redundant Linux DHCP
-* 
+> Account setup: on both DHCP servers, each group member had 1 sudoer account.
+* Install the DHCP Daemon onto dhcp1-group1 and dhcp2-group1, as normal: 
+```sh
+sudo yum -y install dhcp
+sudo systemctl enable dhcpd # Don't bother starting until after it's configured
+# Firewall settings
+sudo firewall-cmd --add-service=dhcp --permanent
+sudo firewall-cmd --new-zone=dhcp-failover --permanent
+sudo firewall-cmd --reload
+# Add the other dhcp server to the new zone
+sudo firewall-cmd --zone=dhcp-failover --add-source=172.16.1.11/32 --permanent # On dhcp1-group1
+sudo firewall-cmd --zone=dhcp-failover --add-source=172.16.1.10/32 --permanent # On dhcp2-group1
+sudo firewall-cmd --zone=dhcp-failover --add-port=647/udp --add-port=647/tcp --permanent
+sudo firewall-cmd --reload
+```
+* Edit /etc/dhcp/dhcpd.conf, adding the following
+```conf
+failover peer "group1-dhcp" {
+    # this section differs on dhcp1-group1 and dhcp2-group1, so for now leave it blank
+}
+authoritative;
+default-lease-time 3600; # One hour default lease
+max-lease-time 7200; # Two hour maximum lease
+subnet 172.16.1.0 netmask 255.255.255.0 {
+    option routers 172.16.1.2;
+    option subnet-mask 255.255.255.0;
+    option domain-name "group1.local";
+    option domain-name-servers 172.16.1.12, 172.16.1.13;
+    pool {
+        failover peer "group1-dhcp";
+        range 172.16.1.100 172.16.1.150;
+    }
+}
+```
+* on dhcp1-group1, add the following into the section that was left blank:
+```conf
+    primary;
+    address 172.16.1.10;
+    port 647;
+    peer address 172.16.1.11;
+    peer port 647;
+    max-response-delay 60;
+    max-unacked-updates 10;
+    # mclt and split should only be set on the primary server
+    mclt 3600;
+    split 128; # split work evenly between the two DHCP servers
+    load balance max seconds 3;
+```
+* on  dhcp2-group1, instead add the following:
+```conf
+    secondary;
+    address 172.16.1.11;
+    port 647;
+    peer address 172.16.1.10;
+    peer port 647;
+    max-response-delay 60;
+    max-unacked-updates 10;
+    load balance max seconds 3;
+```
+* now that it's configured, start dhcpd on both servers: `sudo systemctl start dhcpd`
 
+> The above was based on [this guide](https://www.lisenet.com/2018/configure-dhcp-failover-with-dynamic-dns-on-centos-7/).
+<details>
+<summary> OPTIONAL: create a seperate log file for DHCPD: </summary>
+<ul>
+<li>create the log file itself: `sudo touch /var/log/dhcpd.log`</li>
+<li>configure the rsyslog daemon to redirect logs from the generic syslog to /var/log/dhcpd.log:
+<ul><li>Add the following to /etc/rsyslog.conf, in the <code>#### RULES ####</code> section:</li>
+</ul><br>
+<pre>
+# Save the dhcpd logs to /var/log/dhcpd.log
+if $programname == 'dhcpd' then /var/log/dhcpd.log
+& stop
+</pre><br>
+<ul><li>add the line `/var/log/dhcpd.log` to /etc/logrotate.d/syslog (right before the block enclosed in curly brackets. It should look something like this:</li></ul><br>
+<pre>
+/var/log/cron
+/var/log/maillog
+/var/log/messages
+/var/log/secure
+/var/log/spooler
+/var/log/dhcpd.log
+{
+    missingok
+    sharedscripts
+    postrotate
+    /bin/kill -HUP `cat /var/run/syslogd.pid 2> /dev/null` 2> /dev/null || true
+    endscript
+}
+</pre><br>
+<ul><li>restart rsyslog: <code>sudo systemctl restart rsyslog</code></li></ul>
+<p>This part was adapted from <a href="https://askubuntu.com/a/1037029">this Ask Ubuntu answer</a>.</p>
+</details>
