@@ -47,12 +47,7 @@ sudo yum -y install dhcp
 sudo systemctl enable dhcpd # Don't bother starting until after it's configured
 # Firewall settings
 sudo firewall-cmd --add-service=dhcp --permanent
-sudo firewall-cmd --new-zone=dhcp-failover --permanent
-sudo firewall-cmd --reload
-# Add the other dhcp server to the new zone
-sudo firewall-cmd --zone=dhcp-failover --add-source=172.16.1.11/32 --permanent # On dhcp1-group1
-sudo firewall-cmd --zone=dhcp-failover --add-source=172.16.1.10/32 --permanent # On dhcp2-group1
-sudo firewall-cmd --zone=dhcp-failover --add-port=647/udp --add-port=647/tcp --permanent
+sudo firewall-cmd --add-port=647/tcp --permanent # this allows the two DHCP servers to coordinate with one another
 sudo firewall-cmd --reload
 ```
 * Edit /etc/dhcp/dhcpd.conf, adding the following
@@ -83,10 +78,10 @@ subnet 172.16.1.0 netmask 255.255.255.0 {
     peer port 647;
     max-response-delay 60;
     max-unacked-updates 10;
+    load balance max seconds 3;
     # mclt and split should only be set on the primary server
     mclt 3600;
     split 128; # split work evenly between the two DHCP servers
-    load balance max seconds 3;
 ```
 * on  dhcp2-group1, instead add the following:
 ```conf
