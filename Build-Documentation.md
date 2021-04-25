@@ -128,3 +128,5 @@ if $programname == 'dhcpd' then /var/log/dhcpd.log
 <ul><li>restart rsyslog: <code>sudo systemctl restart rsyslog</code></li></ul>
 <p>This part was adapted from <a href="https://askubuntu.com/a/1037029">this Ask Ubuntu answer</a>.</p>
 </details>
+
+## Installing Docker
