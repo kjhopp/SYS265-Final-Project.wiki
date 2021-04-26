@@ -25,20 +25,6 @@ On every machine but the firewall, make sure the network adapter 1 is set to the
 * On both machines, under settings, go to ethernet configure a static IP, set the correct DNS
 * Change hostnames of the device and join domain in the about of the settings
  
-## Configuring the DFS Share
-- First, you will need to install the file server role on all the servers you want in the DFS share. For this network, we installed the file server role on dfs1-group1 and dfs2-grroup1.
-- Once you have the file server role installed on your servers you will want to create a network share on both of the systems. The name of the shares and settings are based on your needs. In this network the files shares are \\dfs1-group1\user-profiles\ and \\dfs2-group1\user-profiles\.
-- Next, you will want to install the DFS Namespace role on the server that will host the namespace. For this network we used mgmt01-group1. Then on the namespace server and the DFS replication servers (dfs1-group1 and dfs2-group1) install the DFS Replication role. You will also want to install the DFS management tools on your management machine, in this case, mgmt01-group1.
-- Open the DFS management console and create a new namespace. When asked select the namespace server from earlier. Enter the name for the new namespace, for this environment, it was called group-policy. Set the namespace to be domain-based and then create it.
-- Now create a new folder in the namespace. To do this right-click the namespace and then select new folder. Enter a name for the share, in this case, we put user-profiles. Then add the network shares we created earlier under the folder targets.
-- When asked to create a replication group select yes and follow the prompts on the screen. For this environment, we set dfs1-group1 to be the primary member and used a full mesh topology.
-
-## Configuring Profile Redirect GPO
-- To redirect all user profiles on the new DFS share you will need to create a GPO. Once you have your GPO created you will want to expand User Configuration, Policies, Windows Settings, Folder Redirection.
-- From here right the folder you want redirected and select properties. There you will change the setting to Basic - Redirect Everyone's folder to the same location. For the target folder location, select Create a folder for each user under the root path. Enter your DFS share as the root path.
-
-![GPO](https://user-images.githubusercontent.com/36739730/116150291-2e3b6a00-a6b1-11eb-92ac-8351c12360d9.png)
-
 ## Configuring util-group1
 * Use nmtui to set hostname
 * Configure the correct address, gateway, and DNS server using nmtui
@@ -144,3 +130,11 @@ if $programname == 'dhcpd' then /var/log/dhcpd.log
 </details>
 
 ## Installing Docker
+
+## DFS Based Profiles
+
+## Ansible Services
+
+## Ansible Users
+
+## Completed
