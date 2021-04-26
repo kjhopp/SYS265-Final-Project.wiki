@@ -163,10 +163,14 @@ if $programname == 'dhcpd' then /var/log/dhcpd.log
 ## Setting Up Ghost with Docker
 * To pull ghost: `docker pull ghost`
 * Start the ghost instance to listen on the default port of 2368: `docker run -d --name some-ghost ghost`
-*
-
-Use the following command to run the 
+* Now in order to access the instance from the host without using the container's IP, you can use port mapping: 
+local: `docker run -d --name some-ghost -e url=http://localhost:3001 -p 3001:2368 ghost`
+everyone else: `docker run -d --name another-ghost -e url=http://localhost:3001 -p 3001:2368 ghost`
 ![image](https://user-images.githubusercontent.com/56058382/116154979-75c4f480-a6b7-11eb-8bb1-885e7ebd6b68.png)
+* Here is the Ghost Dashboard and Posts:
+![image](https://user-images.githubusercontent.com/56058382/116165253-78304a00-a6c9-11eb-85e3-66341224c219.png)
+![image](https://user-images.githubusercontent.com/56058382/116165291-8c744700-a6c9-11eb-9f1d-6947b0dc3c53.png)
+
 
 ## Ansible Services
 
