@@ -25,6 +25,10 @@ On every machine but the firewall, make sure the network adapter 1 is set to the
 * On both machines, under settings, go to ethernet configure a static IP, set the correct DNS
 * Change hostnames of the device and join domain in the about of the settings
 
+## Configuring util-group1
+* Use nmtui to set hostname
+* Configure the correct address, gateway, and DNS server using nmtui
+
 ## Ansible Configuration
 * The user `ansible` was created on all Linux systems in the environment. This means the user was present on docker-group1, dhcp1-group1, dhcp2-group1, mgmt2-group1, and util-group1. The ansible controller was mgmt2-group1. On that server `sudo apt install ansible sshpass python3-paramiko` was ran to install ansible. Then we created an SSH key pair with `ssh-keygen`. 
 * From there we copied the ansible user's public key on to all the other Linux systems using `ssh-copy-id`. Then we confirmed that SSH worked with key based authentication on all the systems. Each Linux machine also had a file named `ansible` created in the `/etc/sudoers.d/` directory. The file contained the following line `ansible ALL=(ALL) NOPASSWD: ALL`. This allowed the ansible user to run sudo commands without providing a password. An inventory file was created with all of the ansible nodes listed under the Linux section. Contents of the inventory file can be seen below: 
@@ -141,18 +145,17 @@ if $programname == 'dhcpd' then /var/log/dhcpd.log
 
 ![GPO](https://user-images.githubusercontent.com/36739730/116150291-2e3b6a00-a6b1-11eb-92ac-8351c12360d9.png)
 
-## Configuring util-group1
-* Use nmtui to set hostname
-* Configure the correct address, gateway, and DNS server using nmtui
-@@ -144,3 +130,11 @@ if $programname == 'dhcpd' then /var/log/dhcpd.log
-</details>
 
-## Installing Docker
+## Installing Docker on an Ubuntu
+* If you have any old versions of docker uninstall with the following command: `sudo apt-get remove docker docker-engine docker.io containerd runc`
 
-## 
+*  
+
+![image](https://user-images.githubusercontent.com/56058382/116154979-75c4f480-a6b7-11eb-8bb1-885e7ebd6b68.png)
+* In the screenshot above it shows that 
+
+## Setting Up Ghost with Docker
 
 ## Ansible Services
 
 ## Ansible Users
-
-## Completed
