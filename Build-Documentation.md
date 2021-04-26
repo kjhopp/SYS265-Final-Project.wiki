@@ -158,12 +158,15 @@ if $programname == 'dhcpd' then /var/log/dhcpd.log
 `
 * Next step is to install the Docker Engine
 * Before you do, make sure to update the apt package index: `sudo apt-get update`
-
-
-![image](https://user-images.githubusercontent.com/56058382/116154979-75c4f480-a6b7-11eb-8bb1-885e7ebd6b68.png)
-* In the screenshot above it shows that 
+* Install the latest version fo Docker Engine and containrd: `sudo apt-get install docker-ce docker-ce-cli containerd.io`
 
 ## Setting Up Ghost with Docker
+* To pull ghost: `docker pull ghost`
+* Start the ghost instance to listen on the default port of 2368: `docker run -d --name some-ghost ghost`
+*
+
+Use the following command to run the 
+![image](https://user-images.githubusercontent.com/56058382/116154979-75c4f480-a6b7-11eb-8bb1-885e7ebd6b68.png)
 
 ## Ansible Services
 
