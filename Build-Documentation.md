@@ -148,8 +148,17 @@ if $programname == 'dhcpd' then /var/log/dhcpd.log
 
 ## Installing Docker on an Ubuntu
 * If you have any old versions of docker uninstall with the following command: `sudo apt-get remove docker docker-engine docker.io containerd runc`
+* To install docker, we set up a repository
+* First step is to add Docker's official GPG key:
+`curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg` 
+* Then use this command to setup a stable repository: 
+`echo \'
+  "deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu \
+  $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null`
+`
+* Next step is to install the Docker Engine
+* Before you do, make sure to update the apt package index: `sudo apt-get update`
 
-*  
 
 ![image](https://user-images.githubusercontent.com/56058382/116154979-75c4f480-a6b7-11eb-8bb1-885e7ebd6b68.png)
 * In the screenshot above it shows that 
