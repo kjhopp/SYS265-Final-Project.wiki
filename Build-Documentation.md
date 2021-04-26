@@ -24,11 +24,6 @@ On every machine but the firewall, make sure the network adapter 1 is set to the
 ## Configuring the Workstations (w1-group1 and w2-group1)
 * On both machines, under settings, go to ethernet configure a static IP, set the correct DNS
 * Change hostnames of the device and join domain in the about of the settings
- 
-## Configuring util-group1
-* Use nmtui to set hostname
-* Configure the correct address, gateway, and DNS server using nmtui
-* Make sure util-group1 is added to the group1.local domain also through nmtui
 
 ## Ansible Configuration
 * The user `ansible` was created on all Linux systems in the environment. This means the user was present on docker-group1, dhcp1-group1, dhcp2-group1, mgmt2-group1, and util-group1. The ansible controller was mgmt2-group1. On that server `sudo apt install ansible sshpass python3-paramiko` was ran to install ansible. Then we created an SSH key pair with `ssh-keygen`. 
