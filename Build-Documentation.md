@@ -1,18 +1,32 @@
-Click to jump down to a certain section
-[Setting up Firewall](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#firewall)
-[Configuring the Management Server](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#managment)
-[Configuring the Domain Controllers](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#domain-controller)
-[Setting up Redundant Domain Controller](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#dc-failover)
-[Configuring the Workstations](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#workstations)
-[Configuring Util](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#util)
-[Ansible Configuration](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#ansible)
-[Redundant Linux DHCP](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#dhcp)
-[Configuring the DFS Share](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#dfs)
-[Configuring Profile Redirect GPO](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#profile-gpo)
-[Installing Docker on an Ubuntu](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#docker)
-[Setting Up Ghost with Docker](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#ghost)
-[Ansible Services](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#ansible-service)
-[Ansible Users](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#ansible-user)
+Click to jump down to a certain section:
+
+* [Setting up Firewall](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#firewall)
+
+* [Configuring the Management Server](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#managment)
+
+* [Configuring the Domain Controllers](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#domain-controller)
+
+* [Setting up Redundant Domain Controller](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#dc-failover)
+
+* [Configuring the Workstations](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#workstations)
+
+* [Configuring Util](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#util)
+
+* [Ansible Configuration](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#ansible)
+
+* [Redundant Linux DHCP](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#dhcp)
+
+* [Configuring the DFS Share](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#dfs)
+
+* [Configuring Profile Redirect GPO](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#profile-gpo)
+
+* [Installing Docker on an Ubuntu](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#docker)
+
+* [Setting Up Ghost with Docker](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#ghost)
+
+* [Ansible Services](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#ansible-service)
+
+* [Ansible Users](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#ansible-user)
 
 ## How to Setup Different Parts of the Environment:
 * On every machine but the firewall, make sure the network adapter 1 is set to the group's LAN
