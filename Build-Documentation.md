@@ -205,3 +205,27 @@ everyone else: `docker run -d --name another-ghost -e url=http://localhost:3001 
 ## <a name="ansible-service"></a> Ansible Services
 
 ## <a name="ansible-user"></a> Ansible Users
+
+## Creating AD Security Group called linux-admins:
+* Within Server Manager select Users and Computers 
+* Right click on group1.locl, select New>Orginizational Unit
+* Name then OU `linux-admins`, make sure the Global Security options are selected
+* Add domain users to the linux-admins OU
+
+## Granting linux-admins Sudo Privileges:
+* Within the domain joined linux system(s) log in with a user who has sudo privileges
+* Edit the sudoers file `vi /etc/sudoers` 
+* Add `%group1.local\\linux-admins ALL=(ALL) ALL` to a new line
+
+
+## Creating a Domain GPO applying a corporate wallpaper to W1, W2, MGMT:
+* Within Server Manager select Group Policy Management
+* Right click on Group Policy Object and click New and name the GPO `Corp Wallpaer` 
+* Edit the Corp Wallpaper GPO 
+* Under User Configuration > Administrative Templates > Desktop > Click Desktop. Select `Desktop Wallpaper`
+* Enable the setting, and enter `\\MGMT1\wallpapers\corpwallpaper.png` as the location of the wall paper
+* Set style to Fill
+* Press Apply and Ok  
+
+* Within Group Policy Manager
+* Link the GPO to Workstations OU + MGMT OU
