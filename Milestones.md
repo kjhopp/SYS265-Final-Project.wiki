@@ -13,7 +13,7 @@
 ## Final Project (Due Week 15)
 * [x] Docker service is deployed
 * [x] DFS based profiles
-* [] Ansible Services
-* [] Ansible Users
-* [] Group Policy completed
-* [] Final Documentation Complete
+* [checkbox:unchecked] Ansible Services
+* [checkbox:unchecked] Ansible Users
+* [checkbox:unchecked] Group Policy completed
+* [checkbox:unchecked] Final Documentation Complete
