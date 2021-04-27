@@ -1,8 +1,8 @@
 Click to jump down to a certain section:
 
-* [Setting up Firewall](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#firewall)
+[Setting up Firewall](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#firewall)
 
-* [Configuring the Management Server](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#managment)
+[Configuring the Management Server](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#managment)
 
 * [Configuring the Domain Controllers](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#domain-controller)
 
