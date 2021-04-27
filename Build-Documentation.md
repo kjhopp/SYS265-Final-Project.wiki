@@ -1,4 +1,5 @@
-[Test](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#firewall)
+[Firewall Setup](https://github.com/kjhopp/SYS265-Final-Project/wiki/Build-Documentation#firewall)
+
 ## How to Setup Different Parts of the Environment:
 * On every machine but the firewall, make sure the network adapter 1 is set to the group's LAN
 
@@ -8,29 +9,29 @@
 *  Use the pfSense console on a Windows machine for the rest of the firewall configuration to change the hostname, domain, and the primary DNS to the respecting: fw1-group1, group1.local, 8.8.8.8
 *  On the pfSense console system wizard you also want to uncheck "Block Private Networks from Entering via WAN", and change the root password to what you want your password to be
 
-## Configuring the Management Server (mgmt-group1)
+## <a name="managment"></a> Configuring the Management Server (mgmt-group1)
 * Configure static IP and hostname
 * Add remote server, active directory, and DNS tools through the Add Features and Roles in Server Manager
 
-## Configuring the Domain Controllers (dc1-group1 and dc2-group1)
+## <a name="domain-controller"></a> Configuring the Domain Controllers (dc1-group1 and dc2-group1)
 * On both machines, change the admin password and use `sconfig` to set correct IP addresses and hostnames
 * On dc2-group1, set the DNS server to dc1-group1's IP address
 * On dc1-group1, install ADDS Role with the following command: `Install-ADDSForest -DomainName group1.local`
 * Restart dc1-group1 and dc2-group1, then add dc1-group1 and dc2-group1 as a managed server on mgmt-group1
 
-## Setting up Redundant Domain Controller
+## <a name="dc-failover"></a> Setting up Redundant Domain Controller
 * On Server Manager on mgmt-group1, install the Active Directory and Domain Services role on dc2-group1 and promote the server to a domain controller, and make sure to add the `group1.local` domain and use administrator login credentials, enter DSRM password, check the DNS and GC capabilities, and then restart dc2-group1
 * Set the primary DNS on dc1-group1 and dc2-group1 to 127.0.0.1 and the secondary DNS on dc1-group1 to be dc2-group1's IP and vice versa on dc2-group1
 
-## Configuring the Workstations (w1-group1 and w2-group1)
+## <a name="workstations"></a> Configuring the Workstations (w1-group1 and w2-group1)
 * On both machines, under settings, go to ethernet configure a static IP, set the correct DNS
 * Change hostnames of the device and join domain in the about of the settings
 
-## Configuring util-group1
+## <a name="util"></a> Configuring util-group1
 * Use nmtui to set hostname
 * Configure the correct address, gateway, and DNS server using nmtui
 
-## Ansible Configuration
+## <a name="ansible"></a> Ansible Configuration
 * The user `ansible` was created on all Linux systems in the environment. This means the user was present on docker-group1, dhcp1-group1, dhcp2-group1, mgmt2-group1, and util-group1. The ansible controller was mgmt2-group1. On that server `sudo apt install ansible sshpass python3-paramiko` was ran to install ansible. Then we created an SSH key pair with `ssh-keygen`. 
 * From there we copied the ansible user's public key on to all the other Linux systems using `ssh-copy-id`. Then we confirmed that SSH worked with key based authentication on all the systems. Each Linux machine also had a file named `ansible` created in the `/etc/sudoers.d/` directory. The file contained the following line `ansible ALL=(ALL) NOPASSWD: ALL`. This allowed the ansible user to run sudo commands without providing a password. An inventory file was created with all of the ansible nodes listed under the Linux section. Contents of the inventory file can be seen below: 
 ![unknown2](https://user-images.githubusercontent.com/36739730/115459076-9e9b4480-a1f4-11eb-90b8-f84aabe29f0c.png)
@@ -39,7 +40,7 @@
 ![unknown](https://user-images.githubusercontent.com/36739730/115459078-9e9b4480-a1f4-11eb-9967-84e8eb5c1722.png)
 
 
-## Redundant Linux DHCP
+## <a name="dhcp"></a> Redundant Linux DHCP
 > Account setup: on both DHCP servers, each group member had 1 sudoer account.
 * Install the DHCP Daemon onto dhcp1-group1 and dhcp2-group1, as normal: 
 ```sh
@@ -132,7 +133,7 @@ if $programname == 'dhcpd' then /var/log/dhcpd.log
 * On both machines, under settings, go to ethernet configure a static IP, set the correct DNS
 * Change hostnames of the device and join domain in the about of the settings
 
-## Configuring the DFS Share
+## <a name="dfs"></a> Configuring the DFS Share
 - First, you will need to install the file server role on all the servers you want in the DFS share. For this network, we installed the file server role on dfs1-group1 and dfs2-grroup1.
 - Once you have the file server role installed on your servers you will want to create a network share on both of the systems. The name of the shares and settings are based on your needs. In this network the files shares are \\dfs1-group1\user-profiles\ and \\dfs2-group1\user-profiles\.
 - Next, you will want to install the DFS Namespace role on the server that will host the namespace. For this network we used mgmt01-group1. Then on the namespace server and the DFS replication servers (dfs1-group1 and dfs2-group1) install the DFS Replication role. You will also want to install the DFS management tools on your management machine, in this case, mgmt01-group1.
@@ -140,14 +141,14 @@ if $programname == 'dhcpd' then /var/log/dhcpd.log
 - Now create a new folder in the namespace. To do this right-click the namespace and then select new folder. Enter a name for the share, in this case, we put user-profiles. Then add the network shares we created earlier under the folder targets.
 - When asked to create a replication group select yes and follow the prompts on the screen. For this environment, we set dfs1-group1 to be the primary member and used a full mesh topology.
 
-## Configuring Profile Redirect GPO
+## <a name="profile-gpo"></a> Configuring Profile Redirect GPO
 - To redirect all user profiles on the new DFS share you will need to create a GPO. Once you have your GPO created you will want to expand User Configuration, Policies, Windows Settings, Folder Redirection.
 - From here right the folder you want redirected and select properties. There you will change the setting to Basic - Redirect Everyone's folder to the same location. For the target folder location, select Create a folder for each user under the root path. Enter your DFS share as the root path.
 
 ![GPO](https://user-images.githubusercontent.com/36739730/116150291-2e3b6a00-a6b1-11eb-92ac-8351c12360d9.png)
 
 
-## Installing Docker on an Ubuntu
+## <a name="docker"></a> Installing Docker on an Ubuntu
 * If you have any old versions of docker uninstall with the following command: `sudo apt-get remove docker docker-engine docker.io containerd runc`
 * To install docker, we set up a repository
 * First step is to add Docker's official GPG key:
@@ -161,7 +162,7 @@ if $programname == 'dhcpd' then /var/log/dhcpd.log
 * Before you do, make sure to update the apt package index: `sudo apt-get update`
 * Install the latest version fo Docker Engine and containrd: `sudo apt-get install docker-ce docker-ce-cli containerd.io`
 
-## Setting Up Ghost with Docker
+## <a name="ghost"></a> Setting Up Ghost with Docker
 * To pull ghost: `docker pull ghost`
 * Start the ghost instance to listen on the default port of 2368: `docker run -d --name some-ghost ghost`
 * Now in order to access the instance from the host without using the container's IP, you can use port mapping: 
@@ -173,6 +174,6 @@ everyone else: `docker run -d --name another-ghost -e url=http://localhost:3001 
 ![image](https://user-images.githubusercontent.com/56058382/116165291-8c744700-a6c9-11eb-9f1d-6947b0dc3c53.png)
 
 
-## Ansible Services
+## <a name="ansible-service"></a> Ansible Services
 
-## Ansible Users
+## <a name="ansible-user"></a> Ansible Users
