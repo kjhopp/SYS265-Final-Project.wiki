@@ -15,5 +15,5 @@
 * [x] DFS based profiles
 * [] Ansible Services
 * [] Ansible Users
-* [] Group Policy completed
+* [x] Group Policy completed
 * [] Final Documentation Complete
