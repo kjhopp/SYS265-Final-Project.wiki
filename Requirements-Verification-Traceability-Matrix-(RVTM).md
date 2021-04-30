@@ -8,7 +8,7 @@
 | 6  | Create an AD security group called linux-admins.  Members of this group should be able to sudo to root on one of your Linux systems (this has some implied sub-requirements).  |   [demo](https://drive.google.com/file/d/1uoKPvn-j0PU80wfR0nD2NY1b-9fsusGv/view?usp=sharing)   |
 | 7  | Install docker and a wiki/application of your choice on docker. (NOT WORDPRESS!)  |      |
 | 8  | Create a Domain Group Policy that allows W1 + W2 to remote desktop between one another.  |   [demo](https://drive.google.com/file/d/1aB2AtB2w19-6oSfLn880fHYBt-O179ob/view?usp=sharing)   |
-| 9  | Create a Domain Group Policy that applies corporate wallpaper to W1 + W2 + MGMT1.  |      |
+| 9  | Create a Domain Group Policy that applies corporate wallpaper to W1 + W2 + MGMT1.  |   [demo](https://drive.google.com/file/d/1PK4MkPJCs3tsaomvr7LtQ39lo5QFYb-X/view?usp=sharing)   |
 | 10  | Create a Domain group policy that moves W1 and W2 user profiles and home directories to a DFS share.  |   [demo](https://drive.google.com/file/d/1FPB8QKxjN9ew4RzGsF3bbBIGsREg9kvi/view?usp=sharing)   |
 | 11  | Use Ansible to install an apt-package.  |      |
 | 12  | Use Ansible to install a yum package.  |      |
