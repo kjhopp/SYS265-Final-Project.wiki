@@ -9,7 +9,7 @@
 | 7  | Install docker and a wiki/application of your choice on docker. (NOT WORDPRESS!)  |      |
 | 8  | Create a Domain Group Policy that allows W1 + W2 to remote desktop between one another.  |   [demo](https://drive.google.com/file/d/1aB2AtB2w19-6oSfLn880fHYBt-O179ob/view?usp=sharing)   |
 | 9  | Create a Domain Group Policy that applies corporate wallpaper to W1 + W2 + MGMT1.  |      |
-| 10  | Create a Domain group policy that moves W1 and W2 user profiles and home directories to a DFS share.  |      |
+| 10  | Create a Domain group policy that moves W1 and W2 user profiles and home directories to a DFS share.  |   [demo](https://drive.google.com/file/d/1FPB8QKxjN9ew4RzGsF3bbBIGsREg9kvi/view?usp=sharing)   |
 | 11  | Use Ansible to install an apt-package.  |      |
 | 12  | Use Ansible to install a yum package.  |      |
 | 13  | Use Ansible to add a new Linux local user can be an SSH user or one with a password.  |      |
