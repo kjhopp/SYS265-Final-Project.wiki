@@ -205,10 +205,10 @@ everyone else: `docker run -d --name another-ghost -e url=http://localhost:3001 
 ## <a name="ansible-service"></a> Ansible Services
 
 ## <a name="ansible-user"></a> Ansible Users (Linux)
-* Create and edit a new .yml file named `LinUsers.yaml`
+* Create and edit a new .yml file named `LinUsers.yaml` within the /services directory
 * Within LinUsers add:
-
-
+![image](https://user-images.githubusercontent.com/59927935/116731607-e91c7e00-a9b7-11eb-9e73-5c3fe2aea477.png)
+* Run `ansible-playbook -i inventory /services/LinUsers.yml` to have ansible create the user on the specified linux machine(s)
 
 ## Creating AD Security Group called linux-admins:
 * Within Server Manager select Users and Computers 
