@@ -207,23 +207,7 @@ everyone else: `docker run -d --name another-ghost -e url=http://localhost:3001 
 ## <a name="ansible-user"></a> Ansible Users (Linux)
 * Create and edit a new .yml file named `LinUsers.yaml`
 * Within LinUsers add:
-`---
- -hosts: linux
-  remote_user: ansible
-  become: yes
-  become_method: sudo
-  gather_facts: no
-  connection: ssh
-  tasks:
-   - name: Create a Linux user
-     user:
-       name: ansible-user
-       password: '2616'
-       state: present
-       shell: /bin/bash
-       system: no
-       createhome: yes
-       home: /home/ansible-user`
+
 
 ## Creating AD Security Group called linux-admins:
 * Within Server Manager select Users and Computers 
