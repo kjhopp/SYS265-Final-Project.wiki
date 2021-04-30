@@ -209,6 +209,7 @@ everyone else: `docker run -d --name another-ghost -e url=http://localhost:3001 
 * Within LinUsers add:
 
 
+
 ## Creating AD Security Group called linux-admins:
 * Within Server Manager select Users and Computers 
 * Right click on group1.locl, select New>Orginizational Unit
