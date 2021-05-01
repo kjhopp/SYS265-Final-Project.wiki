@@ -203,6 +203,15 @@ everyone else: `docker run -d --name another-ghost -e url=http://localhost:3001 
 
 
 ## <a name="ansible-service"></a> Ansible Services
+* How to install packages with ansible
+* To install an apt-package using ansible:
+* Create the following yml file:
+![image](https://user-images.githubusercontent.com/56058382/116793404-9664c400-aa94-11eb-92b6-411196dff866.png)
+* To deploy run the following ansible-playbook: `ansible-playbook -i inventory /services/apt_package.yml`
+* To install a yum-package using ansible:
+* Create the following yml file:
+![image](https://user-images.githubusercontent.com/56058382/116793461-da57c900-aa94-11eb-849f-fa1f313b0a38.png)
+* To deploy run the following ansible-playbook: `ansible-playbook -i inventory /services/yum_deploy.yml`
 
 ## <a name="ansible-user"></a> Ansible Users (Linux)
 * Create and edit a new .yml file named `LinUsers.yaml` within the /services directory
